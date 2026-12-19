@@ -44,10 +44,18 @@ your host when you deploy.
 
 The workflow in `.github/workflows/nextjs.yml` publishes the page to GitHub
 Pages. It sets `GITHUB_PAGES` and `PAGES_BASE_PATH`, which `next.config.ts` uses
-to build a static copy. You don't need to set these yourself.
+to build a static copy, and `PAGES_ORIGIN`, which `app/layout.tsx` uses for the
+share image link. You don't need to set these yourself.
 
 GitHub Pages can't run `/api/submit`, so **the form can't send messages there**.
 For a working form, use a host that runs Next.js and add the `N8N_*` settings.
+
+## Icons and link previews
+
+The tab icons (`favicon.ico`, `icon.svg`, `apple-icon.png`) and the share image
+(`opengraph-image.png`, with its alt text) live in `app/`, and Next.js links them
+automatically. The preview text and main site address are in `app/layout.tsx`.
+If you deploy to your own address, change `siteUrl` there.
 
 ## Set up n8n
 
