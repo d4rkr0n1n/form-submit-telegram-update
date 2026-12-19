@@ -14,7 +14,7 @@ const starter: Yap[] = [
 ];
 
 const field =
-  "w-full rounded-2xl bg-blush px-4 py-3 text-base text-cobalt placeholder:text-cobalt/70";
+  "w-full rounded-2xl bg-blush px-4 py-3 text-base text-cobalt placeholder:text-cobalt/80";
 
 /** Posts to /api/submit, then shows a preview bubble once it was accepted. */
 export function YapForm() {
@@ -25,6 +25,13 @@ export function YapForm() {
   useEffect(() => {
     chat.current?.scrollTo({ top: chat.current.scrollHeight });
   }, [yaps]);
+
+  /** Drops the last result once the person starts typing again. */
+  function clearResult() {
+    if (status.kind === "sent" || status.kind === "error") {
+      setStatus({ kind: "idle" });
+    }
+  }
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -71,13 +78,18 @@ export function YapForm() {
       id="try"
       className="grid scroll-mt-6 overflow-hidden rounded-4xl md:grid-cols-2"
     >
-      <form onSubmit={send} className="flex flex-col gap-4 bg-cobalt p-6 text-blush sm:p-10">
+      <form
+        onSubmit={send}
+        onChange={clearResult}
+        className="flex flex-col gap-4 bg-cobalt p-6 text-blush [--focus-ring:var(--color-blush)] sm:p-10"
+      >
         <h2 className="font-display text-3xl">your form</h2>
         <label className="flex flex-col gap-1.5 font-medium">
           name
           <input
             name="name"
             maxLength={MAX_NAME}
+            readOnly={status.kind === "sending"}
             autoComplete="off"
             placeholder="bestie"
             className={field}
@@ -89,6 +101,7 @@ export function YapForm() {
             name="message"
             required
             maxLength={MAX_MESSAGE}
+            readOnly={status.kind === "sending"}
             rows={3}
             placeholder="spill"
             className={`${field} resize-none`}
@@ -109,10 +122,14 @@ export function YapForm() {
         >
           {status.kind === "sending" ? "sending..." : "send it"}
         </button>
-        <p role="status" className="min-h-6">
-          {status.kind === "sent" && "Sent. It's on its way to Telegram."}
-          {status.kind === "error" && status.text}
-        </p>
+        <div role="status" className="min-h-12">
+          {status.kind === "sent" && <p>Sent. It&rsquo;s on its way to Telegram.</p>}
+          {status.kind === "error" && (
+            <p className="rounded-2xl bg-blush px-4 py-3 font-bold text-cobalt">
+              {status.text}
+            </p>
+          )}
+        </div>
       </form>
 
       <div className="flex flex-col bg-blush p-6 text-cobalt sm:p-10">
@@ -130,7 +147,7 @@ export function YapForm() {
               className="bubble-in max-w-[90%] shrink-0 self-start rounded-3xl rounded-bl-md bg-pink px-4 py-3 wrap-anywhere"
             >
               <p className="font-bold">new one from {yap.name}</p>
-              <p>{yap.message}</p>
+              <p className="whitespace-pre-wrap">{yap.message}</p>
             </div>
           ))}
         </div>

@@ -24,7 +24,7 @@ export default function Home() {
             forms that text you
           </h1>
           <div className="mt-8 flex flex-col items-start sm:mt-14 gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-md text-xl leading-snug">
+            <p className="max-w-md text-xl leading-snug text-pretty">
               Someone hits submit, your Telegram goes off. No inbox, no
               refreshing, no &ldquo;sorry just saw this&rdquo;.
             </p>

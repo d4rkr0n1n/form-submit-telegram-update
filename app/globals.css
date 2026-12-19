@@ -27,7 +27,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--focus-ring, var(--color-cobalt));
   outline-offset: 3px;
 }
 
