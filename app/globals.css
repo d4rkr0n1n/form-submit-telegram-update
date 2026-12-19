@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pink: #ffc9e3;
+  --color-blush: #fff0f7;
+  --color-cobalt: #1a2fe0;
+  --color-tangerine: #ff6a2b;
+}
+
+@theme inline {
+  --font-display: var(--font-bagel);
+  --font-sans: var(--font-onest);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-pink);
+  color: var(--color-cobalt);
+}
+
+::selection {
+  background: var(--color-cobalt);
+  color: var(--color-pink);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.bubble-in {
+  animation: bubble-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transform-origin: bottom left;
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bubble-in {
+    animation: none;
+  }
+}
