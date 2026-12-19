@@ -59,7 +59,7 @@ jobs:
         # Don't set static_site_generator here: it can't read next.config.ts, so
         # it adds a blank next.config.js that wins and turns Tailwind off.
       - name: Restore cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .next/cache
