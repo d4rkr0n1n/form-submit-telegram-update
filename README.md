@@ -40,6 +40,15 @@ The auth header is sent only when both auth settings are filled in. All three
 stay on the server. `.env.local` is ignored by git, so set the same variables on
 your host when you deploy.
 
+## GitHub Pages
+
+The workflow in `.github/workflows/nextjs.yml` publishes the page to GitHub
+Pages. It sets `GITHUB_PAGES` and `PAGES_BASE_PATH`, which `next.config.ts` uses
+to build a static copy. You don't need to set these yourself.
+
+GitHub Pages can't run `/api/submit`, so **the form can't send messages there**.
+For a working form, use a host that runs Next.js and add the `N8N_*` settings.
+
 ## Set up n8n
 
 1. Add a **Webhook** node with the method set to **POST**. Turn on Header Auth
