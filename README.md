@@ -27,6 +27,10 @@ server if you change the settings while `npm start` is running.
 | `npm run build` | Builds for production              |
 | `npm start`     | Runs the production build          |
 | `npm run lint`  | Checks the code with ESLint        |
+| `npm test`      | Runs the tests once                |
+
+`npm run test:watch` reruns the tests as you edit. They need Node.js 22.22.2+,
+24.15+ or 26+, and use a fake webhook, so they never send a Telegram message.
 
 ## Settings
 
