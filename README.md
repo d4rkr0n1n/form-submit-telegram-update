@@ -27,6 +27,10 @@ server if you change the settings while `npm start` is running.
 | `npm run build` | Builds for production              |
 | `npm start`     | Runs the production build          |
 | `npm run lint`  | Checks the code with ESLint        |
+| `npm test`      | Runs the tests once                |
+
+`npm run test:watch` reruns the tests as you edit. They need Node.js 22.22.2+,
+24.15+ or 26+, and use a fake webhook, so they never send a Telegram message.
 
 ## Settings
 
@@ -44,10 +48,18 @@ your host when you deploy.
 
 The workflow in `.github/workflows/nextjs.yml` publishes the page to GitHub
 Pages. It sets `GITHUB_PAGES` and `PAGES_BASE_PATH`, which `next.config.ts` uses
-to build a static copy. You don't need to set these yourself.
+to build a static copy, and `PAGES_ORIGIN`, which `app/layout.tsx` uses for the
+share image link. You don't need to set these yourself.
 
 GitHub Pages can't run `/api/submit`, so **the form can't send messages there**.
 For a working form, use a host that runs Next.js and add the `N8N_*` settings.
+
+## Icons and link previews
+
+The tab icons (`favicon.ico`, `icon.svg`, `apple-icon.png`) and the share image
+(`opengraph-image.png`, with its alt text) live in `app/`, and Next.js links them
+automatically. The preview text and main site address are in `app/layout.tsx`.
+If you deploy to your own address, change `siteUrl` there.
 
 ## Set up n8n
 

@@ -10,7 +10,10 @@ Setup and settings are in `README.md`.
 ## Commands
 
 - `npm run dev`, `npm run lint`, `npm run build` (the build also type-checks).
-- There is no test suite. After a change, run lint and build.
+- `npm test` runs the Vitest tests in `tests/` (`npm run test:watch` to watch).
+- After a change, run lint, tests and build.
+- Tests replace `fetch` and stub the `N8N_*` settings. Keep it that way so they
+  never reach a real webhook.
 
 ## Rules
 
