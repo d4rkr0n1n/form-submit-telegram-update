@@ -55,7 +55,7 @@ jobs:
           cache: ${{ steps.detect-package-manager.outputs.manager }}
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         # Don't set static_site_generator here: it can't read next.config.ts, so
         # it adds a blank next.config.js that wins and turns Tailwind off.
       - name: Restore cache
